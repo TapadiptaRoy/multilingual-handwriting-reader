@@ -51,7 +51,7 @@ recognizer:
   language: bengali                              # which script to train on
   charset_path: checkpoints/charset_bengali.json # where the character set is saved
   batch_size: 64                                 # words per batch
-  num_workers: 8                                 # DataLoader helper processes
+  num_workers: 4                                 # DataLoader helper processes
   width_reduction: 4                             # how much the CRNN shrinks the width
   augment:
     rotation: 2              # maximum rotation, in degrees
@@ -61,3 +61,9 @@ recognizer:
   rnn_hidden: 256                     # memory size of each LSTM direction
   rnn_layers: 2                       # number of stacked bidirectional LSTM layers
   dropout: 0.25                       # dropout between LSTM layers and before the output
+  epochs: 30                                     # full passes through the training data
+  learning_rate: 0.001                           # starting step size (lowered by the schedule)
+  grad_clip: 5.0                                 # maximum gradient size
+  examples_shown: 5                              # validation readings printed each epoch
+  checkpoint_path: checkpoints/recognizer_bengali.pt
+  log_dir: outputs/runs/recognizer_bengali       # where TensorBoard logs are saved
