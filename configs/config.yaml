@@ -31,7 +31,7 @@ preprocess:
   num_workers: 12                                  # CPU cores to use at once
 
 # ------------------------------------------------------------
-# Script classifier 
+# Script classifier (Phase 2)
 # ------------------------------------------------------------
 script_classifier:
   window_width: 128      # width of the window the model sees
@@ -43,7 +43,6 @@ script_classifier:
   learning_rate: 0.001                           # starting step size (lowered by the schedule)
   checkpoint_path: checkpoints/script_classifier.pt
   log_dir: outputs/runs/script_classifier        # where TensorBoard logs are saved
-
 
 # ------------------------------------------------------------
 # Handwriting recognizer (Phase 3)
@@ -58,3 +57,7 @@ recognizer:
     rotation: 2              # maximum rotation, in degrees
     shear: 10                # maximum slant, in degrees
     width_scale: [0.9, 1.1]  # random width stretch: 90% to 110%
+  cnn_channels: [64, 128, 256, 256]   # filters in each of the four Conv blocks
+  rnn_hidden: 256                     # memory size of each LSTM direction
+  rnn_layers: 2                       # number of stacked bidirectional LSTM layers
+  dropout: 0.25                       # dropout between LSTM layers and before the output
